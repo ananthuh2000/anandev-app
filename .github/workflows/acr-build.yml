@@ -15,6 +15,23 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      - name: Check ACR secrets
+        env:
+          ACR_USER: ${{ secrets.ACR_USERNAME }}
+          ACR_PASS: ${{ secrets.ACR_PASSWORD }}
+        run: |
+          if [ -z "$ACR_USER" ]; then
+            echo "ERROR: ACR_USERNAME is missing"
+            exit 1
+          fi
+
+          if [ -z "$ACR_PASS" ]; then
+            echo "ERROR: ACR_PASSWORD is missing"
+            exit 1
+          fi
+
+          echo "Both ACR secrets are available"
+
       - name: Login to ACR
         uses: docker/login-action@v3
         with:
