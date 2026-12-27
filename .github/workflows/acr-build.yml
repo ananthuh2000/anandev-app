@@ -1,0 +1,33 @@
+name: CustomerPortal ACR Build
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Login to ACR
+        uses: docker/login-action@v3
+        with:
+          registry: anandev.azurecr.io
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t anandev.azurecr.io/customerportal:${{ github.run_number }} .
+
+      - name: Push Docker image
+        run: |
+          docker push \
+            anandev.azurecr.io/customerportal:${{ github.run_number }}
