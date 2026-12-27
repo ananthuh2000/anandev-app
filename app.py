@@ -50,15 +50,14 @@ def home():
 
     <body>
         <div class="container">
-            <h1>A New Customer Portal</h1>
+            <h1>A New Customer Portal V2</h1>
 
             <p>
                 Welcome to our sample Python application running with FastAPI.
             </p>
 
             <p>
-                This application will be packaged as a container image
-                and deployed to Azure.
+                We are working on the container apps now.
             </p>
 
             <div class="status">
